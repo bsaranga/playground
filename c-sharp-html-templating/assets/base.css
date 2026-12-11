@@ -12,6 +12,43 @@ body {
   font-family: "Merriweather", Georgia, serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
+  max-width: 42rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+nav a {
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  flex: 1;
+  padding-block: 2rem;
+}
+
+footer {
+  padding-block: 1.5rem;
+  border-top: 1px solid #e5e5e5;
+  font-size: 0.875rem;
+  color: #666;
 }
 
 img,

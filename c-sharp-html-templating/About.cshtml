@@ -1,0 +1,32 @@
+@page
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>About</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300..900&display=swap">
+    <link rel="stylesheet" href="/base.css">
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11/dist/htmx.min.js" defer></script>
+    <script src="/script.js" defer></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/" hx-get="/" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">Home</a>
+            <a href="/about" hx-get="/about" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">About</a>
+            <a href="/archive" hx-get="/archive" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">Archive</a>
+        </nav>
+    </header>
+    <main>
+        <article>
+            <h1>About</h1>
+            <p>This is a minimal blog built with ASP.NET Core Razor Pages and htmx.</p>
+        </article>
+    </main>
+    <footer>
+        <p>&copy; 2026</p>
+    </footer>
+</body>
+</html>
