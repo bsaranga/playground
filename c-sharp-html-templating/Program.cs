@@ -13,6 +13,8 @@ builder.Services.AddHttpsRedirection(options => options.HttpsPort = 3001);
 
 var app = builder.Build();
 
+app.UseAllowList();
+
 app.UseHttpsRedirection();
 app.UseResponseCaching();
 app.UseStaticFiles(new StaticFileOptions
