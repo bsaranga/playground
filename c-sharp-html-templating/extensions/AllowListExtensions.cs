@@ -11,10 +11,14 @@ public static class AllowListExtensions
         var actionDescriptors = builder.Services.GetRequiredService<IActionDescriptorCollectionProvider>();
         foreach (var action in actionDescriptors.ActionDescriptors.Items.OfType<PageActionDescriptor>())
         {
-            var pagePath = action.ViewEnginePath;
-            allowedPaths.Add(pagePath);
-            if (pagePath.Equals("/Index", StringComparison.OrdinalIgnoreCase))
-                allowedPaths.Add("/");
+            var template = action.AttributeRouteInfo?.Template;
+            if (template is null)
+            {
+                allowedPaths.Add(action.ViewEnginePath);
+                continue;
+            }
+
+            allowedPaths.Add("/" + template.Trim('/'));
         }
 
         var webRoot = builder.Environment.WebRootPath;

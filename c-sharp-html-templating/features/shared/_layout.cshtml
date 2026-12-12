@@ -1,9 +1,7 @@
-@page
-@model IndexModel
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Hello</title>
+    <title>@ViewData["Title"]</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,15 +13,13 @@
 <body>
     <header>
         <nav>
-            <a href="/" hx-get="/" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">Home</a>
-            <a href="/about" hx-get="/about" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">About</a>
-            <a href="/archive" hx-get="/archive" hx-target="main" hx-select="main" hx-swap="outerHTML" hx-push-url="true">Archive</a>
+            <a href="/" hx-get="/" hx-target="main" hx-swap="innerHTML" hx-push-url="true">Home</a>
+            <a href="/about" hx-get="/about" hx-target="main" hx-swap="innerHTML" hx-push-url="true">About</a>
+            <a href="/archive" hx-get="/archive" hx-target="main" hx-swap="innerHTML" hx-push-url="true">Archive</a>
         </nav>
     </header>
     <main>
-        <article>
-            <h1 id="main">Hello World</h1>
-        </article>
+        @RenderBody()
     </main>
     <footer>
         <p>&copy; 2026</p>

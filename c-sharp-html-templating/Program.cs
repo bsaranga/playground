@@ -6,10 +6,12 @@ var builder = WebApplication.CreateBuilder(new WebApplicationOptions
     WebRootPath = "assets"
 });
 
-builder.Services.AddRazorPages(options => options.RootDirectory = "/");
+builder.Services.AddRazorPages(options => {
+    options.RootDirectory = "/features";
+});
+
 builder.Services.AddResponseCaching();
 builder.Services.AddHttpsRedirection(options => options.HttpsPort = 3001);
-
 
 var app = builder.Build();
 
